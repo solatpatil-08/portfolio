@@ -7,6 +7,8 @@ interface Point {
   vy: number
   baseX: number
   baseY: number
+  hue: 'indigo' | 'cyan'
+  radius: number
 }
 
 export default function HeroCanvas() {
@@ -20,46 +22,95 @@ export default function HeroCanvas() {
     if (!ctx) return
 
     let animationFrameId: number
-    let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth)
-    let height = (canvas.height = canvas.parentElement?.clientHeight || 600)
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) {
-      // Draw static, restrained grid background
-      ctx.fillStyle = 'rgba(99, 102, 241, 0.15)'
-      for (let x = 30; x < width; x += 60) {
-        for (let y = 30; y < height; y += 60) {
-          ctx.beginPath()
-          ctx.arc(x, y, 1.2, 0, Math.PI * 2)
-          ctx.fill()
-        }
-      }
-      return
-    }
-
-    const points: Point[] = []
-    const spacing = 55
-    const rows = Math.ceil(height / spacing)
-    const cols = Math.ceil(width / spacing)
-
-    for (let r = 0; r <= rows; r++) {
-      for (let c = 0; c <= cols; c++) {
-        const x = c * spacing + (Math.random() - 0.5) * 10
-        const y = r * spacing + (Math.random() - 0.5) * 10
-        points.push({
-          x,
-          y,
-          baseX: x,
-          baseY: y,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-        })
-      }
-    }
-
+    let width = 0
+    let height = 0
+    let points: Point[] = []
     let mouseX = -1000
     let mouseY = -1000
     let isVisible = true
+    let isDark = document.documentElement.classList.contains('dark')
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const getPalette = () =>
+      isDark
+        ? {
+            indigo: '99, 102, 241',
+            cyan: '6, 182, 212',
+            dotAlpha: 0.34,
+            dotHoverAlpha: 0.78,
+            lineAlpha: 0.16,
+            haloInner: 'rgba(99, 102, 241, 0.15)',
+            haloMid: 'rgba(6, 182, 212, 0.06)',
+          }
+        : {
+            indigo: '79, 70, 229',
+            cyan: '2, 132, 199',
+            dotAlpha: 0.28,
+            dotHoverAlpha: 0.65,
+            lineAlpha: 0.13,
+            haloInner: 'rgba(79, 70, 229, 0.10)',
+            haloMid: 'rgba(2, 132, 199, 0.04)',
+          }
+
+    const seedPoints = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      width = canvas.parentElement?.clientWidth || window.innerWidth
+      height = canvas.parentElement?.clientHeight || 600
+      canvas.width = Math.floor(width * dpr)
+      canvas.height = Math.floor(height * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      points = []
+      const spacing = width < 640 ? 64 : 58
+      const rows = Math.ceil(height / spacing)
+      const cols = Math.ceil(width / spacing)
+
+      for (let r = 0; r <= rows; r++) {
+        for (let c = 0; c <= cols; c++) {
+          const x = c * spacing + (Math.random() - 0.5) * 14
+          const y = r * spacing + (Math.random() - 0.5) * 14
+          points.push({
+            x,
+            y,
+            baseX: x,
+            baseY: y,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: (Math.random() - 0.5) * 0.28,
+            hue: Math.random() > 0.7 ? 'cyan' : 'indigo',
+            radius: Math.random() > 0.8 ? 1.85 : 1.25,
+          })
+        }
+      }
+    }
+
+    const drawStatic = () => {
+      const palette = getPalette()
+      ctx.clearRect(0, 0, width, height)
+      for (const pt of points) {
+        ctx.fillStyle = `rgba(${pt.hue === 'cyan' ? palette.cyan : palette.indigo}, ${palette.dotAlpha})`
+        ctx.beginPath()
+        ctx.arc(pt.baseX, pt.baseY, pt.radius, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+
+    seedPoints()
+
+    // Watch root class changes so toggling Light/Dark immediately recolors the canvas
+    const themeObserver = new MutationObserver(() => {
+      isDark = document.documentElement.classList.contains('dark')
+      if (prefersReducedMotion) drawStatic()
+    })
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    })
+
+    if (prefersReducedMotion) {
+      drawStatic()
+      return () => themeObserver.disconnect()
+    }
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect()
@@ -72,10 +123,7 @@ export default function HeroCanvas() {
       mouseY = -1000
     }
 
-    const handleResize = () => {
-      width = canvas.width = canvas.parentElement?.clientWidth || window.innerWidth
-      height = canvas.height = canvas.parentElement?.clientHeight || 600
-    }
+    const handleResize = () => seedPoints()
 
     window.addEventListener('resize', handleResize)
     const parent = canvas.parentElement
@@ -84,12 +132,11 @@ export default function HeroCanvas() {
       parent.addEventListener('mouseleave', handleMouseLeave)
     }
 
-    // Pause when offscreen
     const observer = new IntersectionObserver(
       (entries) => {
-        isVisible = entries[0].isIntersecting
+        isVisible = entries[0]?.isIntersecting ?? true
       },
-      { threshold: 0.1 },
+      { threshold: 0.05 },
     )
     observer.observe(canvas)
 
@@ -99,49 +146,60 @@ export default function HeroCanvas() {
         return
       }
 
+      const palette = getPalette()
       ctx.clearRect(0, 0, width, height)
 
-      // Update and draw points
+      // Subtle cursor radial spotlight halo
+      if (mouseX > -500 && mouseY > -500) {
+        const halo = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 175)
+        halo.addColorStop(0, palette.haloInner)
+        halo.addColorStop(0.5, palette.haloMid)
+        halo.addColorStop(1, 'rgba(6, 182, 212, 0)')
+        ctx.fillStyle = halo
+        ctx.beginPath()
+        ctx.arc(mouseX, mouseY, 175, 0, Math.PI * 2)
+        ctx.fill()
+      }
+
       for (let i = 0; i < points.length; i++) {
         const pt = points[i]
 
         pt.x += pt.vx
         pt.y += pt.vy
 
-        // Gentle oscillation around base
-        if (Math.abs(pt.x - pt.baseX) > 12) pt.vx *= -1
-        if (Math.abs(pt.y - pt.baseY) > 12) pt.vy *= -1
+        if (Math.abs(pt.x - pt.baseX) > 14) pt.vx *= -1
+        if (Math.abs(pt.y - pt.baseY) > 14) pt.vy *= -1
 
-        // Mouse displacement
         const dx = mouseX - pt.x
         const dy = mouseY - pt.y
         const dist = Math.sqrt(dx * dx + dy * dy)
-        if (dist < 120 && dist > 0) {
-          const force = (120 - dist) / 120
-          pt.x -= (dx / dist) * force * 3
-          pt.y -= (dy / dist) * force * 3
+        const nearMouse = dist < 140
+        if (nearMouse && dist > 0) {
+          const force = (140 - dist) / 140
+          pt.x -= (dx / dist) * force * 2.2
+          pt.y -= (dy / dist) * force * 2.2
         }
 
-        ctx.fillStyle = 'rgba(99, 102, 241, 0.28)'
+        const alpha = nearMouse ? palette.dotHoverAlpha : palette.dotAlpha
+        ctx.fillStyle = `rgba(${pt.hue === 'cyan' ? palette.cyan : palette.indigo}, ${alpha})`
         ctx.beginPath()
-        ctx.arc(pt.x, pt.y, 1.2, 0, Math.PI * 2)
+        ctx.arc(pt.x, pt.y, nearMouse ? pt.radius + 0.55 : pt.radius, 0, Math.PI * 2)
         ctx.fill()
       }
 
-      // Draw subtle connecting lines between close neighbors
-      ctx.lineWidth = 0.6
+      ctx.lineWidth = 0.65
       for (let i = 0; i < points.length; i += 2) {
+        const p1 = points[i]
         for (let j = i + 1; j < points.length; j += 3) {
-          const p1 = points[i]
           const p2 = points[j]
           const dx = p1.x - p2.x
           const dy = p1.y - p2.y
-          const dist = dx * dx + dy * dy
+          const distSq = dx * dx + dy * dy
 
-          if (dist < 3600) {
-            // ~60px
-            const alpha = (1 - dist / 3600) * 0.12
-            ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`
+          if (distSq < 4600) {
+            const alpha = (1 - distSq / 4600) * palette.lineAlpha
+            const rgb = p1.hue === 'cyan' || p2.hue === 'cyan' ? palette.cyan : palette.indigo
+            ctx.strokeStyle = `rgba(${rgb}, ${alpha})`
             ctx.beginPath()
             ctx.moveTo(p1.x, p1.y)
             ctx.lineTo(p2.x, p2.y)
@@ -163,13 +221,14 @@ export default function HeroCanvas() {
         parent.removeEventListener('mouseleave', handleMouseLeave)
       }
       observer.disconnect()
+      themeObserver.disconnect()
     }
   }, [])
 
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-60 dark:opacity-75 transition-opacity"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-80 dark:opacity-90 transition-opacity"
       aria-hidden="true"
     />
   )
