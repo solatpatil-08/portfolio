@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="50%" stop-color="#090f20"/>
+      <stop offset="100%" stop-color="#060b16"/>
+    </linearGradient>
+    <radialGradient id="glowIndigo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 180) rotate(25) scale(460 320)">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 500) rotate(-18) scale(420 300)">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pipeLine" x1="120" y1="0" x2="1160" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="areaCyan" x1="0" y1="420" x2="0" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="areaEmerald" x1="0" y1="450" x2="0" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glowIndigo)"/>
+  <rect width="1280" height="720" fill="url(#glowCyan)"/>
+
+  <!-- Window Shell -->
+  <rect x="44" y="34" width="1192" height="652" rx="22" fill="#0b1121" fill-opacity="0.88" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <rect x="44" y="34" width="1192" height="62" rx="22" fill="#0f172b" fill-opacity="0.85"/>
+  <rect x="44" y="76" width="1192" height="20" fill="#0f172b" fill-opacity="0.85"/>
+  <line x1="44" y1="96" x2="1236" y2="96" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- Brand -->
+  <rect x="76" y="51" width="30" height="30" rx="8" fill="#4f46e5"/>
+  <path d="M84 68l5-8 5 4 4-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="118" y="65" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.02em">CloudDeploy</text>
+  <text x="118" y="81" fill="#818cf8" font-family="Fira Code, monospace" font-size="10" letter-spacing="0.08em">AWS ZERO-SSH CI/CD COMMAND CENTER</text>
+
+  <!-- Status Pills -->
+  <rect x="850" y="51" width="124" height="30" rx="15" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.35"/>
+  <circle cx="870" cy="66" r="4.5" fill="#10b981"/>
+  <text x="883" y="70" fill="#6ee7b7" font-family="Fira Code, monospace" font-size="11" font-weight="600">API 200 OK</text>
+
+  <rect x="986" y="51" width="118" height="30" rx="15" fill="#06b6d4" fill-opacity="0.12" stroke="#06b6d4" stroke-opacity="0.35"/>
+  <text x="1008" y="70" fill="#67e8f9" font-family="Fira Code, monospace" font-size="11" font-weight="600">SSM ACTIVE</text>
+
+  <rect x="1116" y="51" width="90" height="30" rx="15" fill="#6366f1" fill-opacity="0.16" stroke="#6366f1" stroke-opacity="0.4"/>
+  <text x="1137" y="70" fill="#c7d2fe" font-family="Fira Code, monospace" font-size="11" font-weight="600">v4.2.0</text>
+
+  <!-- Section Title: CI/CD Pipeline -->
+  <text x="78" y="136" fill="#94a3b8" font-family="Fira Code, monospace" font-size="11" font-weight="600" letter-spacing="0.14em">AUTOMATED DEPLOYMENT PIPELINE</text>
+
+  <!-- Pipeline Card -->
+  <rect x="76" y="150" width="1128" height="148" rx="16" fill="#0f172b" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- Connecting Line -->
+  <line x1="196" y1="224" x2="1084" y2="224" stroke="url(#pipeLine)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="196" y1="224" x2="1084" y2="224" stroke="url(#pipeLine)" stroke-width="10" stroke-opacity="0.16" stroke-linecap="round"/>
+
+  <!-- Pipeline Nodes -->
+  <!-- 1: GitHub -->
+  <g transform="translate(116,174)">
+    <rect width="160" height="100" rx="14" fill="#131c33" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="14" fill="#6366f1" fill-opacity="0.18"/>
+    <circle cx="30" cy="30" r="5" fill="#a5b4fc"/>
+    <text x="54" y="34" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">GitHub</text>
+    <text x="18" y="64" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10">git push main</text>
+    <text x="18" y="82" fill="#6ee7b7" font-family="Fira Code, monospace" font-size="10">● commit verified</text>
+  </g>
+
+  <!-- 2: Actions -->
+  <g transform="translate(322,174)">
+    <rect width="160" height="100" rx="14" fill="#131c33" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="14" fill="#3b82f6" fill-opacity="0.2"/>
+    <path d="M26 25l9 5-9 5v-10z" fill="#60a5fa"/>
+    <text x="54" y="34" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Actions CI</text>
+    <text x="18" y="64" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10">mvn verify</text>
+    <text x="18" y="82" fill="#6ee7b7" font-family="Fira Code, monospace" font-size="10">● build &amp; test</text>
+  </g>
+
+  <!-- 3: Docker -->
+  <g transform="translate(528,174)">
+    <rect width="160" height="100" rx="14" fill="#131c33" stroke="#06b6d4" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="14" fill="#06b6d4" fill-opacity="0.2"/>
+    <rect x="22" y="25" width="16" height="10" rx="2" stroke="#22d3ee" stroke-width="2"/>
+    <text x="54" y="34" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">Docker</text>
+    <text x="18" y="64" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10">multi-stage JRE</text>
+    <text x="18" y="82" fill="#67e8f9" font-family="Fira Code, monospace" font-size="10">● non-root user</text>
+  </g>
+
+  <!-- 4: AWS ECR -->
+  <g transform="translate(734,174)">
+    <rect width="160" height="100" rx="14" fill="#131c33" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="14" fill="#f59e0b" fill-opacity="0.2"/>
+    <path d="M23 33l7-9 7 9H23z" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/>
+    <text x="54" y="34" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">AWS ECR</text>
+    <text x="18" y="64" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10">OIDC image push</text>
+    <text x="18" y="82" fill="#fcd34d" font-family="Fira Code, monospace" font-size="10">● scan clean</text>
+  </g>
+
+  <!-- 5: AWS EC2 -->
+  <g transform="translate(940,174)">
+    <rect width="160" height="100" rx="14" fill="#102421" stroke="#10b981" stroke-opacity="0.65" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="14" fill="#10b981" fill-opacity="0.22"/>
+    <path d="M24 30l4 4 8-8" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="54" y="34" fill="#ecfdf5" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">AWS EC2</text>
+    <text x="18" y="64" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10">zero-SSH SSM</text>
+    <text x="18" y="82" fill="#6ee7b7" font-family="Fira Code, monospace" font-size="10">● live healthy</text>
+  </g>
+
+  <!-- Lower Grid: Left Observability Chart (7 cols) + Right Telemetry Cards (5 cols) -->
+  <!-- Grafana Panel -->
+  <rect x="76" y="324" width="706" height="328" rx="16" fill="#0f172b" fill-opacity="0.78" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="104" y="358" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Prometheus &amp; Grafana Telemetry</text>
+  <text x="104" y="378" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10.5">JVM Latency (p95) &amp; Throughput · Spring Boot 4 + Micrometer</text>
+
+  <!-- Legend -->
+  <circle cx="590" cy="356" r="4" fill="#06b6d4"/>
+  <text x="600" y="360" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10">Req/s</text>
+  <circle cx="660" cy="356" r="4" fill="#10b981"/>
+  <text x="670" y="360" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10">Health %</text>
+
+  <!-- Chart grid lines -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-dasharray="4 4">
+    <line x1="104" y1="420" x2="754" y2="420"/>
+    <line x1="104" y1="470" x2="754" y2="470"/>
+    <line x1="104" y1="520" x2="754" y2="520"/>
+    <line x1="104" y1="570" x2="754" y2="570"/>
+    <line x1="104" y1="618" x2="754" y2="618"/>
+  </g>
+
+  <!-- Area 1: Cyan throughput -->
+  <path d="M104 580 C150 560 190 500 240 508 C290 516 330 452 385 458 C440 464 475 492 530 442 C585 392 630 434 690 426 C720 422 738 408 754 412 L754 618 L104 618 Z" fill="url(#areaCyan)"/>
+  <path d="M104 580 C150 560 190 500 240 508 C290 516 330 452 385 458 C440 464 475 492 530 442 C585 392 630 434 690 426 C720 422 738 408 754 412" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Area 2: Emerald latency stability -->
+  <path d="M104 600 C165 592 220 560 280 562 C340 564 385 524 440 532 C495 540 545 504 600 508 C655 512 700 486 754 490 L754 618 L104 618 Z" fill="url(#areaEmerald)"/>
+  <path d="M104 600 C165 592 220 560 280 562 C340 564 385 524 440 532 C495 540 545 504 600 508 C655 512 700 486 754 490" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Data highlight dots -->
+  <circle cx="530" cy="442" r="5" fill="#0b1121" stroke="#22d3ee" stroke-width="2.5"/>
+  <circle cx="690" cy="426" r="5" fill="#0b1121" stroke="#22d3ee" stroke-width="2.5"/>
+
+  <!-- Right Panel: Security & Infrastructure Cards -->
+  <rect x="806" y="324" width="398" height="154" rx="16" fill="#0f172b" fill-opacity="0.78" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="832" y="358" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Nginx 1.27 Security Perimeter</text>
+
+  <rect x="832" y="376" width="166" height="40" rx="10" fill="#131c33" stroke="#6366f1" stroke-opacity="0.35"/>
+  <text x="846" y="393" fill="#94a3b8" font-family="Fira Code, monospace" font-size="9">AUTH RATE LIMIT</text>
+  <text x="846" y="408" fill="#a5b4fc" font-family="Fira Code, monospace" font-size="12" font-weight="600">5 req/s</text>
+
+  <rect x="1012" y="376" width="166" height="40" rx="10" fill="#131c33" stroke="#06b6d4" stroke-opacity="0.35"/>
+  <text x="1026" y="393" fill="#94a3b8" font-family="Fira Code, monospace" font-size="9">API RATE LIMIT</text>
+  <text x="1026" y="408" fill="#67e8f9" font-family="Fira Code, monospace" font-size="12" font-weight="600">20 req/s</text>
+
+  <rect x="832" y="426" width="346" height="36" rx="10" fill="#10b981" fill-opacity="0.1" stroke="#10b981" stroke-opacity="0.3"/>
+  <text x="848" y="449" fill="#6ee7b7" font-family="Fira Code, monospace" font-size="10.5">BLOCKED  /actuator/*  →  Internal Scrape Only</text>
+
+  <!-- Stack & DB Status Card -->
+  <rect x="806" y="498" width="398" height="154" rx="16" fill="#0f172b" fill-opacity="0.78" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="832" y="532" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">Runtime Stack &amp; Database</text>
+
+  <g font-family="Fira Code, monospace" font-size="11">
+    <rect x="832" y="550" width="108" height="34" rx="8" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="854" y="571" fill="#fbbf24">Java 21</text>
+
+    <rect x="950" y="550" width="118" height="34" rx="8" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="965" y="571" fill="#86efac">Spring 4.2</text>
+
+    <rect x="1078" y="550" width="100" height="34" rx="8" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="1095" y="571" fill="#7dd3fc">Postgres</text>
+
+    <rect x="832" y="596" width="108" height="34" rx="8" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="856" y="617" fill="#f87171">Flyway</text>
+
+    <rect x="950" y="596" width="118" height="34" rx="8" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="968" y="617" fill="#e879f9">JWT Auth</text>
+
+    <rect x="1078" y="596" width="100" height="34" rx="8" fill="#1e293b" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="1096" y="617" fill="#fdba74">Grafana</text>
+  </g>
+</svg>
