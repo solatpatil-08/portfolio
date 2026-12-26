@@ -32,7 +32,7 @@ export default function TechBadge({
 
   return (
     <span
-      className={`inline-flex items-center font-mono font-medium rounded-lg border border-slate-200/90 dark:border-white/[0.08] bg-slate-50/90 dark:bg-white/[0.04] text-slate-800 dark:text-slate-200 shadow-[0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-sm transition-all duration-200 ${
+      className={`inline-flex items-center font-mono font-medium rounded-lg border border-slate-200/95 dark:border-white/[0.09] bg-slate-100/80 dark:bg-white/[0.05] text-slate-800 dark:text-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.04)] backdrop-blur-sm transition-all duration-200 ${
         interactive
           ? 'hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-white/20 hover:shadow-sm hover:bg-white dark:hover:bg-white/[0.08]'
           : ''
