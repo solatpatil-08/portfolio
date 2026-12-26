@@ -9,7 +9,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative z-10 border-t border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-[#070a13]/80 backdrop-blur-md">
+    <footer className="relative z-10 border-t border-slate-200/90 dark:border-white/[0.08] bg-white/75 dark:bg-[#070a13]/85 backdrop-blur-md transition-colors duration-300">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Col 1: Brand & Bio */}
