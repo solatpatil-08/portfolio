@@ -1,5 +1,13 @@
 import { useEffect, useRef } from 'react'
-import { X, ExternalLink, CheckCircle2, ShieldAlert, Cpu, Sparkles } from 'lucide-react'
+import {
+  X,
+  ExternalLink,
+  CheckCircle2,
+  ShieldAlert,
+  Cpu,
+  Sparkles,
+  MessageSquareText,
+} from 'lucide-react'
 import { GithubIcon } from './Icons'
 import TechBadge from './TechBadge'
 import type { ProjectDetail } from '../data/portfolio'
@@ -32,6 +40,15 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   if (!project) return null
 
+  const handleAskAI = () => {
+    onClose()
+    window.dispatchEvent(
+      new CustomEvent('portfolio-chat:ask', {
+        detail: { prompt: `Tell me about ${project.shortName}` },
+      }),
+    )
+  }
+
   return (
     <div
       role="dialog"
@@ -44,12 +61,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     >
       <div
         ref={modalRef}
-        className="relative w-full max-w-2xl rounded-2xl border border-slate-200/80 dark:border-white/[0.1] bg-white dark:bg-[#0c111f] shadow-2xl overflow-hidden transition-all my-8 max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-2xl rounded-2xl border border-slate-200/80 dark:border-white/[0.12] bg-white dark:bg-[#0c111f] shadow-2xl overflow-hidden transition-all my-8 max-h-[90vh] flex flex-col animate-slideUp"
       >
         {/* Modal Header */}
-        <div className="flex items-start justify-between border-b border-slate-200/80 dark:border-slate-800/80 p-5 sm:p-6 bg-slate-50/50 dark:bg-slate-900/40">
+        <div className="flex items-start justify-between border-b border-slate-200/80 dark:border-white/[0.08] p-5 sm:p-6 bg-slate-50/70 dark:bg-slate-900/50">
           <div className="space-y-1 pr-6">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
                 {project.categoryLabel}
               </span>
@@ -57,8 +74,19 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                 {project.metric}
               </span>
+              {project.year && (
+                <>
+                  <span className="text-slate-300 dark:text-slate-700">•</span>
+                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    {project.year}
+                  </span>
+                </>
+              )}
             </div>
-            <h2 id="project-modal-title" className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2
+              id="project-modal-title"
+              className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+            >
               {project.name}
             </h2>
           </div>
@@ -83,9 +111,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 alt={`${project.name} system preview`}
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none flex items-end p-3">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none flex items-end justify-between p-3">
                 <span className="text-[11px] font-mono font-medium text-white/90 bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
-                  Production Interface & Architecture Preview
+                  System Interface & Architecture Preview
                 </span>
               </div>
             </div>
@@ -131,12 +159,32 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </h3>
             <ul className="space-y-2">
               {project.keyFeatures.map((feat, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300"
+                >
                   <CheckCircle2 className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
                   <span>{feat}</span>
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Highlights */}
+          <div className="space-y-2.5">
+            <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              Outcomes & Highlights
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {project.highlights.map((h, i) => (
+                <div
+                  key={i}
+                  className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 text-[11px] leading-relaxed text-slate-700 dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-slate-300"
+                >
+                  {h}
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Technologies Used */}
@@ -162,17 +210,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Modal Footer Links */}
-        <div className="border-t border-slate-200/80 dark:border-slate-800/80 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/40">
-          <div className="flex items-center gap-2">
+        <div className="border-t border-slate-200/80 dark:border-white/[0.08] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2.5 bg-slate-50/70 dark:bg-slate-900/50">
+          <div className="flex flex-wrap items-center gap-2">
             {project.links.github && (
               <a
                 href={project.links.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-slate-900 text-white dark:bg-slate-800 hover:bg-brand-600 dark:hover:bg-brand-600 transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-lg bg-slate-900 text-white dark:bg-slate-800 hover:bg-brand-600 dark:hover:bg-brand-600 transition-colors"
               >
                 <GithubIcon className="w-3.5 h-3.5" />
-                <span>Source Repository</span>
+                <span>Source Code</span>
               </a>
             )}
             {project.links.demo && (
@@ -180,12 +228,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.links.demo}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-lg bg-brand-600 text-white hover:bg-brand-700 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Live Demonstration</span>
+                <span>Live Demo</span>
               </a>
             )}
+            <button
+              type="button"
+              onClick={handleAskAI}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-lg border border-brand-300/80 bg-brand-50 text-brand-700 hover:bg-brand-100 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300 dark:hover:bg-brand-500/20 transition-colors"
+            >
+              <MessageSquareText className="w-3.5 h-3.5" />
+              <span>Ask AI</span>
+            </button>
           </div>
 
           <button
