@@ -39,12 +39,14 @@ export default function Home() {
     setTimeout(() => setCopiedEmail(false), 2000)
   }
 
+  const featuredProjects = portfolioData.projects.filter((p) => p.featured).slice(0, 6)
+
   const kpis = [
     {
-      label: 'Professional Experience',
-      value: '6 Months',
-      detail: 'SDE at NBK Software Solutions',
-      icon: Briefcase,
+      label: 'Shipped Projects',
+      value: `${portfolioData.projects.length} Built`,
+      detail: 'Cloud, AI/ML, Full-Stack & Java',
+      icon: Rocket,
       color: 'from-brand-500 to-indigo-600',
     },
     {
@@ -55,10 +57,10 @@ export default function Home() {
       color: 'from-accent-cyan to-brand-500',
     },
     {
-      label: 'Academic Foundation',
-      value: '7.8 / 10',
-      detail: 'BCS Graduate (Class of 2025)',
-      icon: GraduationCap,
+      label: 'Experience & Degree',
+      value: '6 Months',
+      detail: 'SDE at NBK · BCS 7.8/10',
+      icon: Briefcase,
       color: 'from-accent-violet to-brand-500',
     },
     {
@@ -102,9 +104,9 @@ export default function Home() {
             <p className="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl font-normal">
               Software Developer specializing in{' '}
               <strong className="text-slate-900 dark:text-white font-semibold">
-                Java, Spring Boot, React, Next.js, TypeScript, and Flutter
+                Java, Spring Boot, React, TypeScript, Python, Docker, and Flutter
               </strong>
-              . Experienced in engineering end-to-end web applications and high-throughput REST APIs designed for real-world reliability.
+              . Experienced in engineering cloud-ready CI/CD pipelines, local-first AI tools, end-to-end web applications, and high-throughput REST APIs.
             </p>
 
             {/* Location & Contact Quick Links */}
@@ -207,7 +209,7 @@ export default function Home() {
 
                 {/* Core Badges */}
                 <div className="flex flex-wrap justify-center gap-1.5 pt-1">
-                  {['Java', 'Spring Boot', 'React.js', 'Next.js', 'Flutter', 'REST APIs', 'MySQL'].map(
+                  {['Java', 'Spring Boot', 'Docker', 'React.js', 'Python', 'FastAPI', 'Flutter'].map(
                     (skill) => (
                       <TechBadge key={skill} name={skill} size="xs" />
                     ),
@@ -400,7 +402,7 @@ export default function Home() {
 
       {/* SECTION 5: FEATURED PROJECTS WITH CASE STUDY MODAL */}
       <section id="projects" data-nav-section="projects" className="py-10 space-y-8">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="section-kicker">
               <Sparkles className="w-4 h-4" />
@@ -409,23 +411,28 @@ export default function Home() {
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
               Featured Engineering Projects
             </h2>
+            <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Showing {featuredProjects.length} highlights out of {portfolioData.projects.length} total projects spanning Cloud, AI/ML, Full-Stack, and Core Java.
+            </p>
           </div>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 group"
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-xl border border-brand-200/80 bg-brand-50/70 px-4 py-2 text-xs font-bold text-brand-700 transition-all hover:bg-brand-100 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300 dark:hover:bg-brand-500/20 group"
           >
-            <span>All Projects & Architecture</span>
+            <span>Explore All {portfolioData.projects.length} Projects</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {portfolioData.projects.map((p, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredProjects.map((p, idx) => (
             <ProjectCard
               key={p.id}
               title={p.name}
               description={p.summary}
               tech={p.stack}
+              githubUrl={p.links.github}
+              demoUrl={p.links.demo}
               metric={p.metric}
               category={p.categoryLabel}
               image={p.image}

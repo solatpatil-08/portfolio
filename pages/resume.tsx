@@ -270,10 +270,10 @@ export default function Resume() {
 
               <div>
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block mb-1.5 font-semibold">
-                  Frameworks & Mobile
+                  Frameworks, AI & Desktop
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {['Spring Boot', 'React.js', 'Next.js', 'Flutter', 'Node.js', 'Express', 'Django', 'Tailwind CSS'].map((fw) => (
+                  {['Spring Boot', 'Hibernate', 'React.js', 'Next.js', 'FastAPI', 'Django', 'Electron', 'Flutter', 'Scikit-learn', 'Streamlit'].map((fw) => (
                     <TechBadge key={fw} name={fw} size="xs" />
                   ))}
                 </div>
@@ -281,10 +281,10 @@ export default function Resume() {
 
               <div>
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block mb-1.5 font-semibold">
-                  Databases & Tools
+                  Cloud, Data & Tools
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {['MySQL', 'MongoDB', 'SQLite', 'Git', 'GitHub', 'Postman', 'JWT', 'REST APIs'].map((tool) => (
+                  {['Docker', 'AWS', 'Nginx', 'GitHub Actions', 'Prometheus', 'Grafana', 'PostgreSQL', 'MySQL', 'MongoDB', 'Maven', 'JWT', 'Git'].map((tool) => (
                     <TechBadge key={tool} name={tool} size="xs" />
                   ))}
                 </div>
