@@ -1,5 +1,11 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { getPortfolioChatContext, getPortfolioFallbackResponse } from '../../data/portfolio'
+import {
+  buildInteractiveExtras,
+  ChatLinkAction,
+  ChatProjectPreview,
+  getPortfolioChatContext,
+  getPortfolioFallbackPayload,
+} from '../../data/portfolio'
 
 const MAX_MESSAGE_LENGTH = 1_000
 const MAX_HISTORY_MESSAGES = 6
@@ -21,6 +27,9 @@ type ValidatedChatRequest = {
 type ChatApiResponse = {
   reply: string
   source: 'openai' | 'fallback'
+  suggestedPrompts: string[]
+  relatedLinks: ChatLinkAction[]
+  projectCard?: ChatProjectPreview
 }
 
 type ErrorApiResponse = {
@@ -163,16 +172,15 @@ async function getOpenAIReply(
   const model = process.env.OPENAI_MODEL?.trim() || 'gpt-4o-mini'
 
   const systemPrompt = [
-    'You are the concise, professional portfolio assistant for Pratap Solat (Software Developer & Full-Stack Engineer).',
+    'You are the concise, interactive portfolio assistant for Pratap Solat (Software Developer & Full-Stack Engineer).',
     'Strict rule: Use ONLY the verified facts in the portfolio context below.',
     'Do not invent companies, projects, credentials, experience, or performance claims.',
     'If asked something not covered in the context, politely state that you only have information regarding Pratap’s portfolio, skills, projects, and contact info, and invite them to reach out directly.',
-    'Keep responses concise, welcoming, and directly relevant to recruiters and collaborators.',
+    'Format cleanly using short paragraphs, **bold** emphasis for key names/metrics, and compact bullet points (•) when listing items. Keep answers crisp and helpful for recruiters and engineers.',
     'Trusted Portfolio Context:\n---\n' + getPortfolioChatContext() + '\n---',
   ].join('\n\n')
 
   try {
-    // Attempt standard /v1/chat/completions first
     const openAIResponse = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -182,7 +190,7 @@ async function getOpenAIReply(
       body: JSON.stringify({
         model,
         temperature: 0.3,
-        max_tokens: 350,
+        max_tokens: 380,
         messages: [
           { role: 'system', content: systemPrompt },
           ...history.map((item) => ({ role: item.role, content: item.content })),
@@ -237,10 +245,20 @@ export default async function handler(
   const { history, message } = validated.data
   const apiKey = process.env.OPENAI_API_KEY?.trim()
   const openAIReply = apiKey ? await getOpenAIReply(apiKey, message, history) : null
-  const reply = openAIReply || getPortfolioFallbackResponse(message)
 
+  if (openAIReply) {
+    const extras = buildInteractiveExtras(message)
+    response.status(200).json({
+      reply: openAIReply,
+      source: 'openai',
+      ...extras,
+    })
+    return
+  }
+
+  const fallbackPayload = getPortfolioFallbackPayload(message)
   response.status(200).json({
-    reply,
-    source: openAIReply ? 'openai' : 'fallback',
+    ...fallbackPayload,
+    source: 'fallback',
   })
 }
