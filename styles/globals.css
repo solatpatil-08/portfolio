@@ -4,8 +4,27 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --surface-canvas: #f6f8fc;
+  --surface-elevated: rgba(255, 255, 255, 0.88);
+  --grid-line: rgba(71, 85, 105, 0.08);
+  --glow-primary: rgba(79, 70, 229, 0.12);
+  --glow-secondary: rgba(6, 182, 212, 0.11);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #070a13;
+  --surface-elevated: rgba(14, 19, 34, 0.84);
+  --grid-line: rgba(148, 163, 184, 0.07);
+  --glow-primary: rgba(99, 102, 241, 0.19);
+  --glow-secondary: rgba(139, 92, 246, 0.14);
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--surface-canvas);
 }
 
 html, body, #__next {
@@ -13,72 +32,113 @@ html, body, #__next {
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased font-sans transition-colors duration-300 selection:bg-brand-500 selection:text-white;
+  background-color: var(--surface-canvas);
+  @apply text-slate-900 dark:text-slate-100 antialiased font-sans transition-colors duration-300 selection:bg-brand-500 selection:text-white;
 }
 
-.dark body {
-  @apply bg-[#070a13] text-slate-100 selection:bg-brand-500 selection:text-white;
-}
-
-/* Custom scrollbar */
+/* Custom theme-aware scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-slate-100 dark:bg-[#070a13];
+  background-color: var(--surface-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-slate-800 rounded-full hover:bg-brand-500 transition-colors;
+  @apply bg-slate-300 dark:bg-slate-700/80 rounded-full hover:bg-brand-500 transition-colors;
 }
 
-/* Studio-grade Glassmorphism & Panel Helpers */
+/* Studio-grade Glassmorphism & Panel Helpers (balanced for BOTH Light & Dark) */
 .glass-panel {
-  @apply bg-white/80 dark:bg-[#0e1322]/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] shadow-glass-light dark:shadow-glass-dark;
+  @apply bg-white/85 dark:bg-[#0e1322]/85 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.09] shadow-glass-light dark:shadow-glass-dark;
 }
 
 .glass-card {
-  @apply bg-white/90 dark:bg-[#0f1527]/70 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] transition-all duration-300 hover:border-brand-500/50 dark:hover:border-brand-400/50 hover:shadow-glow-sm;
+  @apply bg-white/95 dark:bg-[#0f1527]/75 backdrop-blur-md border border-slate-200/90 dark:border-white/[0.08] shadow-[0_2px_12px_-3px_rgba(15,23,42,0.06)] dark:shadow-none transition-all duration-300 hover:border-brand-500/50 dark:hover:border-brand-400/50 hover:shadow-glow-sm;
 }
 
 /* Gradient Text Helpers */
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-indigo-500 to-accent-cyan dark:from-brand-400 dark:via-indigo-300 dark:to-accent-cyan;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-700 via-indigo-600 to-cyan-600 dark:from-brand-400 dark:via-indigo-300 dark:to-accent-cyan;
 }
 
 .gradient-text-accent {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan via-brand-500 to-accent-violet;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 via-brand-600 to-violet-600 dark:from-accent-cyan dark:via-brand-500 dark:to-accent-violet;
 }
 
-/* Ambient glow backgrounds */
+/* Theme-aware ambient glow backgrounds */
 .ambient-glow-1 {
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(6, 182, 212, 0) 70%);
+  background: radial-gradient(circle, var(--glow-primary) 0%, rgba(6, 182, 212, 0) 70%);
 }
 
 .ambient-glow-2 {
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(245, 158, 11, 0) 70%);
+  background: radial-gradient(circle, var(--glow-secondary) 0%, rgba(245, 158, 11, 0) 70%);
 }
 
 /* Badges */
 .badge-tech {
-  @apply inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono font-medium rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/60 transition-all hover:bg-brand-50 dark:hover:bg-brand-900/40 hover:border-brand-300 dark:hover:border-brand-700 hover:text-brand-600 dark:hover:text-brand-300;
+  @apply inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono font-medium rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-700/60 transition-all hover:bg-brand-50 dark:hover:bg-brand-900/40 hover:border-brand-300 dark:hover:border-brand-700 hover:text-brand-700 dark:hover:text-brand-300;
 }
 
 .grid-surface {
   background-image:
-    linear-gradient(to right, rgb(100 116 139 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(100 116 139 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, black 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, black 0%, transparent 100%);
 }
 
 .section-kicker {
-  @apply inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400;
+  @apply inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.16em] text-brand-700 dark:text-brand-400;
 }
 
 .skip-link {
   @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white shadow-lg transition-transform focus:translate-y-0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle top specular highlight for studio-grade surfaces */
+.card-sheen {
+  position: relative;
+}
+.card-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(79, 70, 229, 0.25) 0%,
+    rgba(99, 102, 241, 0.14) 40%,
+    rgba(6, 182, 212, 0) 72%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.dark .card-sheen::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(99, 102, 241, 0.2) 40%,
+    rgba(6, 182, 212, 0) 72%
+  );
+}
+.card-sheen:hover::before {
+  opacity: 1;
 }
 
 :focus-visible {
@@ -88,6 +148,9 @@ body {
 
 /* Print Styles for Clean Resume Printing */
 @media print {
+  :root, .dark {
+    color-scheme: light !important;
+  }
   body {
     background: white !important;
     color: black !important;
