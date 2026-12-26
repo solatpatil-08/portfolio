@@ -30,8 +30,16 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeHomeSection, setActiveHomeSection] = useState('home')
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => setMounted(true), [])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     setMobileMenuOpen(false)
@@ -91,7 +99,13 @@ export default function Navbar() {
     }`
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#070a13]/80 transition-colors">
+    <header
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur-xl transition-all duration-300 ${
+        scrolled
+          ? 'border-slate-200/95 bg-white/90 shadow-[0_4px_20px_-6px_rgba(15,23,42,0.08)] dark:border-white/[0.1] dark:bg-[#070a13]/90 dark:shadow-[0_6px_24px_-6px_rgba(0,0,0,0.6)]'
+          : 'border-slate-200/70 bg-white/80 dark:border-white/[0.06] dark:bg-[#070a13]/75'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link href="/" className="group flex items-center gap-2.5 rounded-lg focus-visible:outline-none">
@@ -132,20 +146,41 @@ export default function Navbar() {
 
         {/* Right CTA and Controls */}
         <div className="flex items-center gap-2">
-          {mounted && (
-            <button
-              type="button"
-              aria-label={resolvedTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-              className="rounded-lg border border-slate-200 bg-slate-100 p-2 text-slate-600 transition-colors hover:border-brand-300 hover:text-brand-600 dark:border-white/[0.08] dark:bg-[#0e1322] dark:text-slate-300 dark:hover:border-brand-500/50 dark:hover:text-brand-400"
-            >
-              {resolvedTheme === 'dark' ? (
-                <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+          <button
+            type="button"
+            aria-label={
+              mounted
+                ? resolvedTheme === 'dark'
+                  ? 'Switch to light mode'
+                  : 'Switch to dark mode'
+                : 'Toggle color theme'
+            }
+            title={
+              mounted
+                ? resolvedTheme === 'dark'
+                  ? 'Switch to Light Mode'
+                  : 'Switch to Dark Mode'
+                : 'Toggle theme'
+            }
+            onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200/90 bg-slate-100/90 px-2.5 text-xs font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:border-brand-400/60 hover:bg-white hover:text-brand-700 dark:border-white/[0.1] dark:bg-[#0e1322] dark:text-slate-200 dark:hover:border-brand-500/50 dark:hover:bg-[#141b31] dark:hover:text-brand-300"
+          >
+            {mounted ? (
+              resolvedTheme === 'dark' ? (
+                <>
+                  <Sun className="h-4 w-4 text-amber-400 transition-transform duration-300" aria-hidden="true" />
+                  <span className="hidden lg:inline">Light</span>
+                </>
               ) : (
-                <Moon className="h-4 w-4 text-brand-600" aria-hidden="true" />
-              )}
-            </button>
-          )}
+                <>
+                  <Moon className="h-4 w-4 text-brand-600 transition-transform duration-300" aria-hidden="true" />
+                  <span className="hidden lg:inline">Dark</span>
+                </>
+              )
+            ) : (
+              <span className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
 
           <Link
             href="/contact"
